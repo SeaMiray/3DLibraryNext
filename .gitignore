@@ -1,0 +1,10 @@
+/target/
+/node_modules/
+/dist/
+/src-tauri/gen/
+/fixtures/generated/
+__pycache__/
+*.pyc
+*.user
+/unreal/**/Binaries/
+/unreal/**/Intermediate/

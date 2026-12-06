@@ -1,0 +1,22 @@
+[package]
+name = "threedlibrarynext"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+anyhow = "1"
+library-core = { path = "../crates/library-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = "2"
+tauri-plugin-dialog = "2"
+
+[target.'cfg(windows)'.dependencies]
+drag = "2"

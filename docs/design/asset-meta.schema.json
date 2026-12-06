@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asset-meta",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "library_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "asset_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "edit_rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "entrypoint": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+        },
+        "bundle_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+              },
+              "role": {
+                "enum": [
+                  "model",
+                  "texture",
+                  "dependency",
+                  "other"
+                ]
+              },
+              "byte_length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blake3": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "role",
+              "byte_length",
+              "blake3"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "entrypoint",
+        "bundle_hash",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "partial",
+            "failed"
+          ]
+        },
+        "analyzer_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_source": {
+          "enum": [
+            "file",
+            "profile",
+            "user",
+            "unknown"
+          ]
+        },
+        "bounds_min_cm": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bounds_max_cm": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size_cm": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vertices": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "triangles": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meshes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "uv_sets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "slots": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "uv_sets",
+              "slots"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "textures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "semantic": {
+                "enum": [
+                  "base_color",
+                  "normal",
+                  "orm",
+                  "roughness",
+                  "metallic",
+                  "ao",
+                  "emissive",
+                  "opacity",
+                  "unknown"
+                ]
+              },
+              "width_px": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "height_px": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "color_space": {
+                "enum": [
+                  "srgb",
+                  "linear",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "ref",
+              "path",
+              "semantic",
+              "width_px",
+              "height_px",
+              "color_space"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "code",
+              "ref",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "analyzer_version",
+        "unit_source",
+        "bounds_min_cm",
+        "bounds_max_cm",
+        "size_cm",
+        "vertices",
+        "triangles",
+        "meshes",
+        "textures",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "editorial": {
+      "type": "object",
+      "properties": {
+        "category_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "era": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "area_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "spawn_weight": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_slope_deg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 90
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "area_ids",
+            "spawn_weight",
+            "max_slope_deg"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "category_path",
+        "tags",
+        "era",
+        "style",
+        "uses",
+        "note",
+        "placement"
+      ],
+      "additionalProperties": false
+    },
+    "preview": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "failed"
+          ]
+        },
+        "poster": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "codec": {
+          "enum": [
+            null,
+            "webp",
+            "avif"
+          ]
+        },
+        "frame_px": {
+          "const": 256
+        },
+        "columns": {
+          "const": 6
+        },
+        "rows": {
+          "const": 4
+        },
+        "frames": {
+          "const": 24
+        },
+        "representative_frame": {
+          "const": 3
+        },
+        "recipe_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "poster",
+        "sheet",
+        "codec",
+        "frame_px",
+        "columns",
+        "rows",
+        "frames",
+        "representative_frame",
+        "recipe_hash"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "library_id",
+    "asset_id",
+    "display_name",
+    "source_rev",
+    "edit_rev",
+    "updated_at",
+    "source",
+    "analysis",
+    "editorial",
+    "preview"
+  ],
+  "additionalProperties": false
+}

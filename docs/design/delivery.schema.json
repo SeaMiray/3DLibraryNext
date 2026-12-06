@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "delivery",
+  "type": "object",
+  "properties": {
+    "protocol_major": {
+      "const": 1
+    },
+    "delivery_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "asset_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source_rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "edit_rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "root_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entrypoint": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+              },
+              "role": {
+                "enum": [
+                  "model",
+                  "texture",
+                  "dependency",
+                  "other"
+                ]
+              },
+              "byte_length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blake3": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "role",
+              "byte_length",
+              "blake3"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "root_id",
+        "entrypoint",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "desired_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "conversion_recipe": {
+      "type": "string",
+      "minLength": 1
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "area_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "spawn_weight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_slope_deg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 90
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "area_ids",
+        "spawn_weight",
+        "max_slope_deg"
+      ],
+      "additionalProperties": false
+    },
+    "material_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "normal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orm": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*\\/$).+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "slot",
+          "base_color",
+          "normal",
+          "orm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "protocol_major",
+    "delivery_id",
+    "sequence",
+    "project_id",
+    "profile",
+    "asset_id",
+    "source_rev",
+    "edit_rev",
+    "source",
+    "desired_hash",
+    "conversion_recipe",
+    "placement",
+    "material_bindings"
+  ],
+  "additionalProperties": false
+}

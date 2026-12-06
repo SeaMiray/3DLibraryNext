@@ -1,0 +1,29 @@
+{
+  "project_id": "54890be8-60d8-4bd0-b38b-c87ddabaa9a1",
+  "roots": {
+    "63b0a276-cd58-449f-8462-c2f34d18e371": "C:/Assets/MyLibrary"
+  },
+  "profiles": [
+    {
+      "id": "environment-static",
+      "revision": 1,
+      "destination": "/Game/LibraryNext",
+      "parent_material": "/Game/Materials/M_LibraryPBR.M_LibraryPBR",
+      "texture_parameters": {
+        "base_color": "BaseColorMap",
+        "normal": "NormalMap",
+        "orm": "ORMMap"
+      },
+      "slot_aliases": {},
+      "nanite": false,
+      "collision": "generate_initial",
+      "force_front_x_axis": false,
+      "import_uniform_scale": 1.0,
+      "area_ids": ["old_town"],
+      "placement_defaults": {
+        "spawn_weight": 1,
+        "max_slope_deg": 30
+      }
+    }
+  ]
+}
